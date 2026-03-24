@@ -1,0 +1,185 @@
+<mvc:View
+  controllerName="gestionpiecesodata.controller.Detail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page
+    id="detailPage"
+    title="Détail Pièce Comptable"
+    showNavButton="true"
+    navButtonPress="onNavBack"
+    enableScrolling="false">
+
+    <content>
+      <VBox id="detailVBox" class="sapUiMediumMargin">
+
+        
+        <Panel id="headerPanel"
+               backgroundDesign="Transparent"
+               class="sapUiSmallMarginBottom">
+          <content>
+            <HBox id="headerBox"
+                  justifyContent="SpaceBetween"
+                  alignItems="Center"
+                  class="sapUiSmallMargin">
+              <VBox id="headerLeft">
+                <Title id="headerTitle"
+                       text="{Butxt}"
+                       level="H1"
+                       class="sapUiSmallMarginBottom"/>
+                <HBox id="headerSubBox" alignItems="Center">
+                  <core:Icon
+                      id="headerIcon"
+                      src="sap-icon://document"
+                      size="1rem"
+                      color="#0070f2"
+                      class="sapUiTinyMarginEnd"/>
+                  <Text id="headerNum" text="Pièce N° {Belnr}"/>
+                </HBox>
+              </VBox>
+              <ObjectStatus
+                  id="headerStatus"
+                  text="{= ${Shkzg} === 'D' ? 'Débit' : 'Crédit'}"
+                  state="{= ${Shkzg} === 'D' ? 'Error' : 'Success'}"
+                  icon="{= ${Shkzg} === 'D' ? 'sap-icon://trend-up' : 'sap-icon://trend-down'}"
+                  inverted="true"
+                  class="sapUiSmallMarginEnd"/>
+            </HBox>
+          </content>
+        </Panel>
+
+     
+        <Panel id="montantPanel"
+               backgroundDesign="Solid"
+               class="sapUiSmallMarginBottom">
+          <content>
+            <HBox id="montantBox"
+                  justifyContent="SpaceAround"
+                  alignItems="Center"
+                  class="sapUiSmallMargin">
+              <VBox id="montantVBox" alignItems="Center">
+                <Text id="montantLabel" text="Montant"
+                      class="sapUiSmallMarginBottom"/>
+                <ObjectNumber
+                    id="montantValue"
+                    number="{Dmbtr}"
+                    unit="DT"
+                    emphasized="true"
+                    state="{= ${Shkzg} === 'D' ? 'Error' : 'Success'}"/>
+              </VBox>
+              <VBox id="exerciceVBox" alignItems="Center">
+                <Text id="exerciceLabel" text="Exercice"
+                      class="sapUiSmallMarginBottom"/>
+                <Title id="exerciceValue" text="{Gjahr}" level="H2"/>
+              </VBox>
+              <VBox id="typePieceVBox" alignItems="Center">
+                <Text id="typePieceLabel" text="Type de Pièce"
+                      class="sapUiSmallMarginBottom"/>
+                <Title id="typePieceValue" text="{Blart}" level="H2"/>
+              </VBox>
+            </HBox>
+          </content>
+        </Panel>
+
+       
+        <Panel id="detailPanel"
+               headerText="Informations Détaillées"
+               backgroundDesign="Solid"
+               class="sapUiSmallMarginBottom">
+          <content>
+            <f:SimpleForm
+                id="detailForm"
+                editable="false"
+                layout="ResponsiveGridLayout"
+                columnsL="2"
+                columnsM="2"
+                class="sapUiSmallMargin">
+              <f:content>
+
+                <Label id="lblNom" text="Nom Société"/>
+                <HBox id="valNomBox" alignItems="Center">
+                  <core:Icon id="iconNom" src="sap-icon://building"
+                      size="1rem" color="#0070f2" class="sapUiTinyMarginEnd"/>
+                  <Text id="valNom" text="{Butxt}"/>
+                </HBox>
+
+                <Label id="lblNum" text="N° de Pièce"/>
+                <HBox id="valNumBox" alignItems="Center">
+                  <core:Icon id="iconNum" src="sap-icon://document"
+                      size="1rem" color="#0070f2" class="sapUiTinyMarginEnd"/>
+                  <Text id="valNum" text="{Belnr}"/>
+                </HBox>
+
+                <Label id="lblEx" text="Exercice Comptable"/>
+                <HBox id="valExBox" alignItems="Center">
+                  <core:Icon id="iconEx" src="sap-icon://calendar"
+                      size="1rem" color="#0070f2" class="sapUiTinyMarginEnd"/>
+                  <Text id="valEx" text="{Gjahr}"/>
+                </HBox>
+
+                <Label id="lblDC" text="Code Débit/Crédit"/>
+                <ObjectStatus
+                    id="valDC"
+                    text="{= ${Shkzg} === 'D' ? 'Débit (D)' : 'Crédit (C)'}"
+                    state="{= ${Shkzg} === 'D' ? 'Error' : 'Success'}"
+                    icon="{= ${Shkzg} === 'D' ? 'sap-icon://trend-up' : 'sap-icon://trend-down'}"/>
+
+                <Label id="lblDateComp" text="Date Comptable"/>
+                <HBox id="valDateCompBox" alignItems="Center">
+                  <core:Icon id="iconDateComp" src="sap-icon://appointment-2"
+                      size="1rem" color="#0070f2" class="sapUiTinyMarginEnd"/>
+                  <Text id="valDateComp" text="{
+                      path: 'Hbudat',
+                      type: 'sap.ui.model.type.Date',
+                      formatOptions: { pattern: 'dd.MM.yyyy' }
+                  }"/>
+                </HBox>
+
+                <Label id="lblDateDoc" text="Date de Document"/>
+                <HBox id="valDateDocBox" alignItems="Center">
+                  <core:Icon id="iconDateDoc" src="sap-icon://appointment-2"
+                      size="1rem" color="#0070f2" class="sapUiTinyMarginEnd"/>
+                  <Text id="valDateDoc" text="{
+                      path: 'Bldat',
+                      type: 'sap.ui.model.type.Date',
+                      formatOptions: { pattern: 'dd.MM.yyyy' }
+                  }"/>
+                </HBox>
+
+                <Label id="lblTypeP" text="Type de Pièce"/>
+                <HBox id="valTypePBox" alignItems="Center">
+                  <core:Icon id="iconTypeP" src="sap-icon://tag"
+                      size="1rem" color="#0070f2" class="sapUiTinyMarginEnd"/>
+                  <Text id="valTypeP" text="{Blart}"/>
+                </HBox>
+
+                <Label id="lblTypeCpt" text="Type de Compte"/>
+                <HBox id="valTypeCptBox" alignItems="Center">
+                  <core:Icon id="iconTypeCpt" src="sap-icon://account"
+                      size="1rem" color="#0070f2" class="sapUiTinyMarginEnd"/>
+                  <Text id="valTypeCpt" text="{Koart}"/>
+                </HBox>
+
+              </f:content>
+            </f:SimpleForm>
+          </content>
+        </Panel>
+
+      </VBox>
+    </content>
+
+    <footer>
+      <Toolbar id="detailFooter">
+        <ToolbarSpacer id="detailSpacer"/>
+        <Text id="detailFooterText"
+              text="Gestion Pièces Comptables © 2026"
+              class="sapUiSmallMarginEnd"/>
+      </Toolbar>
+    </footer>
+
+  </Page>
+
+</mvc:View>

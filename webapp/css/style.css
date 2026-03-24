@@ -1,0 +1,165 @@
+
+
+.gpc-header {
+    margin: 1.5rem;
+    padding: 1.2rem 1.5rem;
+
+    background: linear-gradient(135deg, #ffffff 80%, #f0f9ff 100%);
+    border-radius: 16px;
+
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+}
+
+.gpc-header-inner {
+    gap: 1rem;
+}
+
+.gpc-header-label {
+    font-size: 0.75rem;
+    color: #0a6ed1;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+}
+
+.gpc-header-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0a6ed1;
+}
+
+
+.gpc-header-icon {
+    font-size: 2rem !important;
+    color: #0ea5e9 !important;
+    margin-right: 0.7rem;
+}
+
+/* Actions */
+.gpc-header-actions {
+    gap: 0.6rem;
+}
+
+
+
+.gpc-stats-bar {
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid #e5e7eb;
+    gap: 0.8rem;
+}
+
+.gpc-stat-chip {
+    background: #f9fafb;
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+}
+
+.gpc-stat-text {
+    font-size: 0.75rem;
+    color: #374151;
+}
+
+.gpc-stat-icon {
+    font-size: 0.9rem;
+    margin-right: 0.3rem;
+    color: #6b7280;
+}
+
+.gpc-stat-sep {
+    color: #9ca3af;
+}
+
+
+
+.gpc-cards-row {
+    padding: 0 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.gpc-card {
+    flex: 1;
+    min-width: 180px;
+
+    padding: 1.2rem 1.4rem;
+    border-radius: 16px;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+
+    min-height: 110px;
+    transition: all 0.25s ease;
+}
+
+.gpc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+
+.gpc-card--total {
+    border-left: 4px solid #0ea5e9;
+    background: linear-gradient(135deg, #ffffff 70%, rgba(14,165,233,0.08) 100%);
+}
+
+.gpc-card-icon--total {
+    color: #0ea5e9 !important;
+}
+
+.gpc-card--total .gpc-card-value {
+    color: #0ea5e9;
+}
+
+
+.gpc-card--debit {
+    border-left: 4px solid #ef4444;
+    background: linear-gradient(135deg, #ffffff 70%, rgba(239,68,68,0.08) 100%);
+}
+
+.gpc-card-value--debit {
+    color: #ef4444;
+}
+
+
+.gpc-card--credit {
+    border-left: 4px solid #22c55e;
+    background: linear-gradient(135deg, #ffffff 70%, rgba(34,197,94,0.08) 100%);
+}
+
+.gpc-card-value--credit {
+    color: #22c55e;
+}
+
+
+.gpc-card-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #0a6ed1;
+}
+
+.gpc-card-value {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #111827;
+    margin: 0.4rem 0 0.1rem;
+}
+
+.gpc-card-sub {
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.gpc-table-wrapper {
+    margin: 1.5rem 1.5rem 1.5rem 1.5rem;
+    padding: 1rem;
+
+    background: #ffffff;
+    border-radius: 16px;
+
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}

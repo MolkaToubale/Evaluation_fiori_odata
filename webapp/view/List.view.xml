@@ -1,0 +1,501 @@
+<mvc:View
+    controllerName="gestionpiecesodata.controller.List"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    displayBlock="true">
+
+    <Page id="listPage"
+          title=""
+          showHeader="false">
+
+        <content>
+
+           <VBox id="darkHeader" class="gpc-header sapUiResponsiveMargin">
+
+    <HBox justifyContent="SpaceBetween"
+          alignItems="Center"
+          class="gpc-header-inner">
+
+       
+        <HBox alignItems="Center">
+            <core:Icon src="sap-icon://accounting-document-verification"
+                       class="gpc-header-icon"/>
+
+            <VBox class="gpc-header-titles">
+                <Text text="GESTION DES" class="gpc-header-label"/>
+                <Text text="Pièces Comptables" class="gpc-header-title"/>
+            </VBox>
+        </HBox>
+
+        <!-- Actions -->
+        <HBox alignItems="Center" class="gpc-header-actions">
+            <SearchField
+                id="searchField"
+                placeholder="Rechercher nom, numéro, exercice..."
+                width="22rem"
+                search="onSearch"
+                liveChange="onSearch"
+                class="gpc-search"/>
+
+            <Button
+                id="exportButton"
+                icon="sap-icon://excel-attachment"
+                text="Exporter"
+                type="Ghost"
+                press="onExport"/>
+
+            <Button
+                id="addButton"
+                text="Nouvelle Pièce"
+                type="Emphasized"
+                icon="sap-icon://add"
+                press="onAdd"/>
+        </HBox>
+
+    </HBox>
+
+    <!-- Stats -->
+    <HBox class="gpc-stats-bar" alignItems="Center">
+        <HBox class="gpc-stat-chip" alignItems="Center">
+            <core:Icon src="sap-icon://documents" class="gpc-stat-icon"/>
+            <Text id="rowCountText" text="0 résultat(s)" class="gpc-stat-text"/>
+        </HBox>
+
+        <Text text="•" class="gpc-stat-sep"/>
+
+        <HBox class="gpc-stat-chip" alignItems="Center">
+            <core:Icon src="sap-icon://calendar" class="gpc-stat-icon"/>
+            <Text text="Exercice actif" class="gpc-stat-text"/>
+        </HBox>
+    </HBox>
+
+</VBox>
+
+           
+            <HBox id="statsCards" justifyContent="SpaceBetween" class="gpc-cards-row">
+
+                <!--Total -->
+                <VBox class="gpc-card gpc-card--total" justifyContent="SpaceBetween">
+                    <HBox justifyContent="SpaceBetween" alignItems="Center">
+                        <Text text="TOTAL PIÈCES" class="gpc-card-label"/>
+                        <core:Icon src="sap-icon://documents" class="gpc-card-icon gpc-card-icon--total"/>
+                    </HBox>
+                    <Text id="statTotal" text="0" class="gpc-card-value"/>
+                    <Text text="pièces enregistrées" class="gpc-card-sub"/>
+                </VBox>
+
+                <!-- Débits -->
+                <VBox class="gpc-card gpc-card--debit" justifyContent="SpaceBetween">
+                    <HBox justifyContent="SpaceBetween" alignItems="Center">
+                        <Text text="DÉBITS" class="gpc-card-label"/>
+                        <core:Icon src="sap-icon://trend-up" class="gpc-card-icon gpc-card-icon--debit"/>
+                    </HBox>
+                    <Text id="statDebits" text="0" class="gpc-card-value gpc-card-value--debit"/>
+                    <Text text="pièces débitrices" class="gpc-card-sub"/>
+                </VBox>
+
+                <!--Crédits -->
+                <VBox class="gpc-card gpc-card--credit" justifyContent="SpaceBetween">
+                    <HBox justifyContent="SpaceBetween" alignItems="Center">
+                        <Text text="CRÉDITS" class="gpc-card-label"/>
+                        <core:Icon src="sap-icon://trend-down" class="gpc-card-icon gpc-card-icon--credit"/>
+                    </HBox>
+                    <Text id="statCredits" text="0" class="gpc-card-value gpc-card-value--credit"/>
+                    <Text text="pièces créditrices" class="gpc-card-sub"/>
+                </VBox>
+
+            </HBox>
+
+          
+            <!-- TABLEAU-->
+           
+            <VBox class="gpc-table-wrapper">
+                <Table
+                    id="tablePieces"
+                    items="{
+                        path: '/PieceComptableSet',
+                        parameters: { operationMode: 'Client' }
+                    }"
+                    mode="None"
+                    showSeparators="None"
+                    backgroundDesign="Transparent"
+                    fixedLayout="false"
+                    updateFinished="onTableUpdateFinished"
+                    class="gpc-table">
+
+                    <columns>
+                        <Column id="colNomSociete"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                class="gpc-col-header">
+                            <HBox alignItems="Center">
+                                <core:Icon src="sap-icon://business-objects-experience"
+                                           class="gpc-col-icon"/>
+                                <Text text="Société"/>
+                            </HBox>
+                        </Column>
+                        <Column id="colNumeroPiece"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                class="gpc-col-header">
+                            <HBox alignItems="Center">
+                                <core:Icon src="sap-icon://key" class="gpc-col-icon"/>
+                                <Text text="N° Pièce"/>
+                            </HBox>
+                        </Column>
+                        <Column id="colExercice"
+                                demandPopin="true"
+                                minScreenWidth="Desktop"
+                                class="gpc-col-header">
+                            <HBox alignItems="Center">
+                                <core:Icon src="sap-icon://calendar" class="gpc-col-icon"/>
+                                <Text text="Exercice"/>
+                            </HBox>
+                        </Column>
+                        <Column id="colCodeDC"
+                                demandPopin="true"
+                                minScreenWidth="Desktop"
+                                class="gpc-col-header">
+                            <HBox alignItems="Center">
+                                <core:Icon src="sap-icon://sort" class="gpc-col-icon"/>
+                                <Text text="D/C"/>
+                            </HBox>
+                        </Column>
+                        <Column id="colMontant"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                hAlign="End"
+                                class="gpc-col-header">
+                            <HBox alignItems="Center" justifyContent="End">
+                                <core:Icon src="sap-icon://money-bills" class="gpc-col-icon"/>
+                                <Text text="Montant"/>
+                            </HBox>
+                        </Column>
+                        <Column id="colAction"
+                                hAlign="Center"
+                                class="gpc-col-header">
+                            <Text text="Actions"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            id="listItem"
+                            type="Navigation"
+                            press="onDetailPress"
+                            class="gpc-row">
+                            <cells>
+                                <!--avatar-->
+                                <HBox alignItems="Center">
+                                    <Avatar id="avatarSoc"
+                                            displaySize="XS"
+                                            initials="{= ${Butxt} ? ${Butxt}.substring(0,2).toUpperCase() : '??' }"
+                                            backgroundColor="Accent6"
+                                            class="gpc-avatar"/>
+                                    <Text text="{Butxt}" class="gpc-cell-primary"/>
+                                </HBox>
+
+                                
+                                <Text text="{Belnr}" class="gpc-cell-mono"/>
+
+                               
+                                <HBox>
+                                    <Text text="{Gjahr}" class="gpc-badge-year"/>
+                                </HBox>
+
+                               
+                                <ObjectStatus
+                                    id="cellDC"
+                                    text="{= ${Shkzg} === 'D' ? 'Débit' : 'Crédit'}"
+                                    state="{= ${Shkzg} === 'D' ? 'Error' : 'Success'}"
+                                    icon="{= ${Shkzg} === 'D' ? 'sap-icon://trend-up' : 'sap-icon://trend-down'}"
+                                    class="gpc-status"/>
+
+                                
+                                <ObjectNumber
+                                    id="cellMont"
+                                    number="{Dmbtr}"
+                                    unit="DT"
+                                    state="{= ${Shkzg} === 'D' ? 'Error' : 'Success'}"
+                                    class="gpc-amount"/>
+
+                                <!-- Actions -->
+                                <HBox justifyContent="Center" alignItems="Center">
+                                    <Button
+                                        id="editButton"
+                                        icon="sap-icon://edit"
+                                        type="Transparent"
+                                        press="onEdit"
+                                        tooltip="Modifier"
+                                        class="gpc-btn-edit"/>
+                                    <Button
+                                        id="deleteButton"
+                                        icon="sap-icon://delete"
+                                        type="Transparent"
+                                        press="onDelete"
+                                        tooltip="Supprimer"
+                                        class="gpc-btn-delete"/>
+                                </HBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                    <noData>
+                            <IllustratedMessage
+                                id="noDataMsg"
+                                title="Aucune pièce trouvée"
+                                description="Modifiez votre recherche ou ajoutez une nouvelle pièce."
+                                illustrationType="sapIllus-NoData"/>
+                        </noData>
+                </Table>
+            </VBox>
+
+        </content>
+
+        <footer>
+            <Toolbar id="footerToolbar" class="gpc-footer">
+                <ToolbarSpacer/>
+                <Text text="Gestion Pièces Comptables © 2026" class="gpc-footer-text"/>
+            </Toolbar>
+        </footer>
+
+    </Page>
+
+    
+    <!--AJOUT -->
+   
+    <Dialog
+        id="addDialog"
+        title="Nouvelle Pièce Comptable"
+        contentWidth="640px"
+        resizable="false"
+        horizontalScrolling="false"
+        verticalScrolling="true"
+        class="gpc-dialog">
+
+        <customHeader>
+            <Bar class="gpc-dialog-header">
+                <contentLeft>
+                    <HBox alignItems="Center">
+                        <core:Icon src="sap-icon://add-document" class="gpc-dialog-header-icon"/>
+                        <Title text="Nouvelle Pièce Comptable" class="gpc-dialog-header-title"/>
+                    </HBox>
+                </contentLeft>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <f:SimpleForm
+                id="addForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+                adjustLabelSpan="false"
+                columnsXL="2" columnsL="2" columnsM="1"
+                class="gpc-form">
+                <f:content>
+
+                    <Label id="lblNomAdd" text="Nom Société" required="true"/>
+                    <Input id="inputNomSociete"
+                           placeholder="Ex: Société Alpha"
+                           valueStateText="Champ obligatoire"/>
+
+                    <Label id="lblBukrsAdd" text="Code Société" required="true"/>
+                    <Input id="inputBukrs"
+                           placeholder="Ex: 0001"
+                           valueStateText="Champ obligatoire"/>
+
+                    <Label id="lblNumAdd" text="N° de Pièce" required="true"/>
+                    <Input id="inputNumeroPiece"
+                           placeholder="Ex: 100000004"
+                           valueStateText="Uniquement des chiffres"
+                           liveChange="onNumeroPieceChange"/>
+
+                    <Label id="lblExAdd" text="Exercice" required="true"/>
+                    <Input id="inputExercice"
+                           placeholder="Ex: 2024"
+                           maxLength="4"
+                           valueStateText="Année entre 1999 et 2026"
+                           liveChange="onExerciceChange"/>
+
+                    <Label id="lblMontAdd" text="Montant" required="true"/>
+                    <Input id="inputMontant"
+                           placeholder="Ex: 1500.00"
+                           valueStateText="Montant réel positif"
+                           liveChange="onMontantChange"/>
+
+                    <Label id="lblTypePAdd" text="Type de Pièce"/>
+                    <Input id="inputTypePiece" placeholder="Ex: KR"/>
+
+                    <Label id="lblDateCompAdd" text="Date Comptable" required="true"/>
+                    <DatePicker
+                        id="inputDateComptable"
+                        valueFormat="dd.MM.yyyy"
+                        displayFormat="dd.MM.yyyy"
+                        placeholder="Ex: 01.01.2024"
+                        valueStateText="Date invalide"/>
+
+                    <Label id="lblDateDocAdd" text="Date Document" required="true"/>
+                    <DatePicker
+                        id="inputDateDocument"
+                        valueFormat="dd.MM.yyyy"
+                        displayFormat="dd.MM.yyyy"
+                        placeholder="Ex: 01.01.2024"
+                        valueStateText="Date invalide"/>
+
+                    <Label id="lblDCAdd" text="Code Débit/Crédit" required="true"/>
+                    <RadioButtonGroup id="radioDebitCredit" columns="2">
+                        <RadioButton id="radioDebit"  text="Débit (D)"   groupName="debitCredit"/>
+                        <RadioButton id="radioCredit" text="Crédit (C)"  groupName="debitCredit"/>
+                    </RadioButtonGroup>
+
+                    <Label id="lblTypeCptAdd" text="Type de Compte" required="true"/>
+                    <RadioButtonGroup id="radioTypeCompte" columns="3">
+                        <RadioButton id="radioK" text="Fournisseur (K)" groupName="typeCompte"/>
+                        <RadioButton id="radioD" text="Client (D)"      groupName="typeCompte"/>
+                        <RadioButton id="radioS" text="Grand Livre (S)" groupName="typeCompte"/>
+                    </RadioButtonGroup>
+
+                </f:content>
+            </f:SimpleForm>
+        </content>
+
+        <beginButton>
+            <Button id="saveButton"
+                    text="Valider"
+                    type="Emphasized"
+                    icon="sap-icon://save"
+                    press="onSave"/>
+        </beginButton>
+        <endButton>
+            <Button id="cancelButton"
+                    text="Annuler"
+                    type="Reject"
+                    icon="sap-icon://cancel"
+                    press="onCloseDialog"/>
+        </endButton>
+
+    </Dialog>
+
+   
+    <!--MODIFICATION  -->
+    
+    <Dialog
+        id="editDialog"
+        title="Modifier la Pièce"
+        contentWidth="640px"
+        resizable="false"
+        horizontalScrolling="false"
+        verticalScrolling="true"
+        class="gpc-dialog">
+
+        <customHeader>
+            <Bar class="gpc-dialog-header gpc-dialog-header--edit">
+                <contentLeft>
+                    <HBox alignItems="Center">
+                        <core:Icon src="sap-icon://edit" class="gpc-dialog-header-icon"/>
+                        <Title text="Modifier la Pièce Comptable" class="gpc-dialog-header-title"/>
+                    </HBox>
+                </contentLeft>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <f:SimpleForm
+                id="editForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+                adjustLabelSpan="false"
+                columnsXL="2" columnsL="2" columnsM="1"
+                class="gpc-form">
+                <f:content>
+
+                    <Label id="lblNomEdit" text="Nom Société" required="true"/>
+                    <Input id="editNomSociete"
+                           placeholder="Ex: Société Alpha"
+                           valueStateText="Champ obligatoire"/>
+
+                    <Label id="lblBukrsEdit" text="Code Société" required="true"/>
+                    <Input id="editBukrs"
+                           editable="false"
+                           valueStateText="Champ obligatoire"
+                           class="gpc-input-readonly"/>
+
+                    <Label id="lblNumEdit" text="N° de Pièce" required="true"/>
+                    <Input id="editNumeroPiece"
+                           editable="false"
+                           valueStateText="Uniquement des chiffres"
+                           liveChange="onEditNumeroPieceChange"
+                           class="gpc-input-readonly"/>
+
+                    <Label id="lblExEdit" text="Exercice" required="true"/>
+                    <Input id="editExercice"
+                           maxLength="4"
+                           editable="false"
+                           valueStateText="Année entre 1999 et 2026"
+                           liveChange="onEditExerciceChange"
+                           class="gpc-input-readonly"/>
+
+                    <Label id="lblMontEdit" text="Montant" required="true"/>
+                    <Input id="editMontant"
+                           placeholder="Ex: 1500.00"
+                           valueStateText="Montant réel positif"
+                           liveChange="onEditMontantChange"/>
+
+                    <Label id="lblTypePEdit" text="Type de Pièce"/>
+                    <Input id="editTypePiece" placeholder="Ex: KR"/>
+
+                    <Label id="lblDateCompEdit" text="Date Comptable" required="true"/>
+                    <DatePicker
+                        id="editDateComptable"
+                        valueFormat="dd.MM.yyyy"
+                        displayFormat="dd.MM.yyyy"
+                        placeholder="Ex: 01.01.2024"
+                        valueStateText="Date invalide"/>
+
+                    <Label id="lblDateDocEdit" text="Date Document" required="true"/>
+                    <DatePicker
+                        id="editDateDocument"
+                        valueFormat="dd.MM.yyyy"
+                        displayFormat="dd.MM.yyyy"
+                        placeholder="Ex: 01.01.2024"
+                        valueStateText="Date invalide"/>
+
+                    <Label id="lblDCEdit" text="Code Débit/Crédit" required="true"/>
+                    <RadioButtonGroup id="editRadioDebitCredit" columns="2">
+                        <RadioButton id="editRadioDebit"  text="Débit (D)"  groupName="editDebitCredit"/>
+                        <RadioButton id="editRadioCredit" text="Crédit (C)" groupName="editDebitCredit"/>
+                    </RadioButtonGroup>
+
+                    <Label id="lblTypeCptEdit" text="Type de Compte" required="true"/>
+                    <RadioButtonGroup id="editRadioTypeCompte" columns="3">
+                        <RadioButton id="editRadioK" text="Fournisseur (K)" groupName="editTypeCompte"/>
+                        <RadioButton id="editRadioD" text="Client (D)"      groupName="editTypeCompte"/>
+                        <RadioButton id="editRadioS" text="Grand Livre (S)" groupName="editTypeCompte"/>
+                    </RadioButtonGroup>
+
+                </f:content>
+            </f:SimpleForm>
+        </content>
+
+        <beginButton>
+            <Button id="updateButton"
+                    text="Mettre à jour"
+                    type="Emphasized"
+                    icon="sap-icon://save"
+                    press="onUpdate"/>
+        </beginButton>
+        <endButton>
+            <Button id="cancelEditButton"
+                    text="Annuler"
+                    type="Reject"
+                    icon="sap-icon://cancel"
+                    press="onCloseEditDialog"/>
+        </endButton>
+
+    </Dialog>
+
+</mvc:View>
